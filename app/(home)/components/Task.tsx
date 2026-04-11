@@ -1,4 +1,9 @@
+"use client"
 import { Badge } from "@/components/ui/badge"
+import {Ellipsis} from 'lucide-react'
+import {Button} from "@/components/ui/button"
+import TaskDropdownMenu from './TaskDropdownMenu'
+
 
 type TaskProps = {
   title : string;
@@ -9,15 +14,22 @@ type TaskProps = {
 const Task = ({title, description, status}: TaskProps)=>{
   return (
   <div className="w-full border rounded rounded-md">
-      <div className="p-2">
-        <Badge variant="destructive">Medium</Badge>
+      <div className="p-2 flex justify-between items-center">
+        {<Badge variant="destructive">{status ?? "Unassigned"}</Badge>}
+        <TaskDropdownMenu>
+
+               <Button variant="outline" size="icon" className="rounded rounded-full">
+          <Ellipsis />
+        </Button>
+ </TaskDropdownMenu>
+
       </div>
-    <div className="font-bold p-2 h-[40px]">
-      Remove Trash Items
-    </div>
-    <div className="text-current px-2">
-    This is a description of an item.
-  </div>
+      {<div className="font-bold p-2 h-[40px]">
+      {title ?? "title"}
+    </div>}
+    {<div className="text-current px-2">
+    {description ?? "description"}
+  </div>}
   </div>
   )
 }
