@@ -1,6 +1,12 @@
 import { Badge } from "@/components/ui/badge"
 
-const Task = ()=>{
+type TaskProps = {
+  title : string;
+  description : string;
+  status : string;
+}
+
+const Task = ({title, description, status}: TaskProps)=>{
   return (
   <div className="w-full border rounded rounded-md">
       <div className="p-2">
