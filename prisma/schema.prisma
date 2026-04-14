@@ -48,6 +48,7 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
+  boards        Board[]
   @@map("users") 
 }
 
@@ -59,18 +60,11 @@ model VerificationToken {
   @@map("verification_tokens") 
 } 
 
-model User{
-    id Int @id @default(autoincrement())
-    email String @unique
-    name String?
-    board Board[]
-  }
-
 model Board{
     id Int @id @default(autoincrement())
     title String
     description String?
-    ownerId Int
+    ownerId String
     owner User @relation(fields: [ownerId], references: [id])
   }
 
